@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAKTECHS - Your Future Tech Essentials</title>
+    <style>
+           * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 270px;
+            background: rgba(26, 26, 46, 0.95);
+            border-right: 1px solid rgba(94, 132, 255, 0.3);
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 0 30px 30px;
+            gap: 15px;
+            border-bottom: 1px solid rgba(94, 132, 255, 0.2);
+        }
+
+        .logo-icon {
+            width: 50x;
+            height: 70px;
+            background: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 5px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            padding: 15px 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(94, 132, 255, 0.1);
+            border-left-color: #667eea;
+        }
+
+        .nav-item.active {
+            background: rgba(94, 132, 255, 0.2);
+            border-left-color: #667eea;
+        }
+
+        .nav-item.sub-item {
+            padding-left: 60px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .cart-badge {
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 270px;
+            flex: 1;
+            padding: 40px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.92) 0%, rgba(22, 33, 62, 0.92) 100%),
+                        url('store-front.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+            z-index: 1;
+        }
+        
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: rgba(26, 26, 46, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(94, 132, 255, 0.2);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(94, 132, 255, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-image-icon {
+            position: absolute;
+            font-size: 48px;
+            z-index: 1;
+        }
+
+        .product-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .product-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .spec-tag {
+            background: rgba(94, 132, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+        }
+
+        .add-to-cart:active {
+            transform: scale(0.95);
+        }
+
+        /* Cart Page */
+        .cart-items {
+            background: rgba(26, 26, 46, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(94, 132, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .cart-item-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-size: 20px;
+            color: #667eea;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #ff3838;
+            transform: scale(1.05);
+        }
+
+        .cart-total {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: right;
+        }
+
+        .cart-total h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .empty-cart h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        /* Team Page */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .team-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(94, 132, 255, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: rgba(26, 26, 46, 0.5);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 3px solid #667eea;
+        }
+
+        .faq-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-card {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(94, 132, 255, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 80px;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid rgba(94, 132, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(400px); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notification" id="notification"></div>
+
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="WhatsApp Image 2025-11-10 at 20.39.26_ef6b4123.jpg" alt="ZAKTECHS Logo" onerror="this.outerHTML='<div style=\'color: white; font-size: 24px; font-weight: bold;\'>Z</div>'">
+                </div>
+                <div class="logo-text">ZAKTECHS</div>
+            </div>
+
+            <div class="nav-menu">
+                <div class="nav-item active" onclick="showPage('home')">Home</div>
+                <div class="nav-item" onclick="showPage('store')">Store</div>
+                <div class="nav-item sub-item" onclick="showPage('gaming')">Gaming Series</div>
+                <div class="nav-item sub-item" onclick="showPage('office')">Office Series</div>
+                <div class="nav-item" onclick="showPage('team')">Team</div>
+                <div class="nav-item" onclick="showPage('faq')">FAQ & Contact</div>
+                <div class="nav-item" onclick="showPage('cart')">
+                    Cart <span class="cart-badge" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Page -->
+            <div class="page active" id="home">
+                <div class="hero">
+                    <h1>ZAKTECHS</h1>
+                    <div class="hero-subtitle">Your Future Tech Essentials</div>
+                    <p>Experience the next generation of computing with our premium PC builds, designed for gamers and professionals alike.</p>
+                    <button class="cta-button" onclick="showPage('gaming')">Explore Gaming PCs</button>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>
+                            Tentang Kami
+                        </h3>
+                        <p>ZAKTECHS adalah perusahaan ritel dan distribusi laptop terpercaya yang berfokus pada penyediaan perangkat teknologi berkualitas tinggi untuk kebutuhan personal, profesional, dan korporasi. Berdiri dengan semangat inovasi dan pelayanan unggul, ZAKTECHS berkomitmen menghadirkan solusi komputasi modern yang efisien, tangguh, dan sesuai dengan perkembangan era digital. Kami memahami bahwa setiap pelanggan memiliki kebutuhan berbeda — dari gamer yang mengutamakan performa ekstrem hingga pekerja profesional yang membutuhkan efisiensi dan mobilitas. Karena itu, ZAKTECHS menawarkan beragam lini produk terbaik seperti ASUS ROG dan TUF untuk segmen gaming, serta ASUS Vivobook dan Zenbook untuk kebutuhan produktivitas dan bisnis.
+                    </div>
+                    <div class="feature-card">
+                        <h3>     Visi Misi
+                        </h3>
+                        <p>Sebagai bagian dari visi kami untuk menjadi pusat distribusi teknologi terdepan di Indonesia, ZAKTECHS tidak hanya berperan sebagai penjual, tetapi juga sebagai mitra teknologi bagi pelanggan. Kami terus berinovasi dalam menghadirkan pengalaman belanja modern melalui platform digital yang informatif, transparan, dan mudah digunakan — termasuk sistem katalog dinamis, pilihan warna produk interaktif, dan pemesanan terintegrasi dengan layanan pelanggan real-time. Setiap produk yang kami sediakan telah melewati proses kurasi ketat untuk memastikan kualitas, garansi resmi, serta harga yang kompetitif.
+                    </div>
+                    <div class="feature-card">
+                        <h3> Visit Our Store</h3>
+                        <p>Located at Mangga Dua, Jakarta. Experience our products firsthand and get expert consultation from our team.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Premium Quality</h3>
+                        <p>Tempat menjual barang langsung ke konsumen dalam skala kecil atau menengah. Fokus pada transaksi langsung (offline/online). 
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store Page -->
+            <div class="page" id="store">
+                <h2>Our Store</h2>
+                <p class="section-subtitle">Browse our complete collection of laptops</p>
+                
+                <div style="margin-bottom: 50px;">
+                    <h3 style="color: #667eea; margin: 30px 0 20px;">Gaming Series</h3>
+                    <div class="products-grid" id="storeGaming"></div>
+                </div>
+
+                <div>
+                    <h3 style="color: #667eea; margin: 30px 0 20px;">Office Series</h3>
+                    <div class="products-grid" id="storeOffice"></div>
+                </div>
+            </div>
+
+            <!-- Gaming Series Page -->
+            <div class="page" id="gaming">
+                <h2>Gaming Series</h2>
+                <p class="section-subtitle">Unleash your gaming potential with our high-performance gaming laptops</p>
+                <div class="products-grid" id="gamingProducts"></div>
+            </div>
+
+            <!-- Office Series Page -->
+            <div class="page" id="office">
+                <h2>Office Series</h2>
+                <p class="section-subtitle">Professional Vivobook laptops for productivity and reliability</p>
+                <div class="products-grid" id="officeProducts"></div>
+            </div>
+
+            <!-- Team Page -->
+            <div class="page" id="team">
+                <h2>Our Team</h2>
+                <p class="section-subtitle">Meet the experts behind ZAKTECHS</p>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar">ceo.jpg</div>
+                        <h3>
+                            Leader or CEO
+                        </h3>
+                        <p>Expert in laptop technology and customer service with 10+ years of experience</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">🔧</div>
+                        <h3>Technical Support</h3>
+                        <p>Specialized in hardware and software solutions for all your tech needs</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">💡</div>
+                        <h3>Product Specialist</h3>
+                        <p>Helping you find the perfect laptop that matches your requirements</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">📞</div>
+                        <h3>Customer Relations</h3>
+                        <p>Ensuring your satisfaction and providing excellent after-sales support</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ & Contact Page -->
+            <div class="page" id="faq">
+                <h2>FAQ & Contact</h2>
+                
+                <div style="margin-top: 40px;">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">Frequently Asked Questions</h3>
+                    
+                    <div class="faq-item">
+                        <h3>What payment methods do you accept?</h3>
+                        <p>We accept various payment methods including bank transfer (BCA, Mandiri, BNI), credit cards (Visa, Mastercard), and digital wallets (GoPay, OVO, Dana).</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>Do you provide warranty?</h3>
+                        <p>Yes, all our laptops come with official manufacturer warranty (1-2 years) and our extended support service for peace of mind.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>Can I test the laptop before buying?</h3>
+                        <p>Absolutely! Visit our store at Mangga Dua, Jakarta to test any laptop you're interested in. Our experts will guide you through the features.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>Do you offer delivery services?</h3>
+                        <p>Yes, we provide delivery services across Jakarta and surrounding areas with secure packaging. Same-day delivery available for orders before 2 PM.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Can I upgrade my laptop components later?</h3>
+                        <p>Most of our laptops support RAM and storage upgrades. Contact us for compatibility checks and upgrade services.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Do you accept trade-ins?</h3>
+                        <p>Yes! We accept trade-ins of your old laptops. Bring your device to our store for evaluation and get a discount on your new purchase.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 60px;">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">Contact Us</h3>
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <h3>📍 Location</h3>
+                            <p><strong>Mangga Dua, Jakarta</strong><br>Indonesia<br><br>Easy access via public transportation</p>
+                        </div>
+                        <div class="contact-card">
+                            <h3>📞 Phone</h3>
+                            <p><strong>+6281398453431</strong><br><br>Available for calls and WhatsApp</p>
+                        </div>
+                        <div class="contact-card">
+                            <h3>📧 Email</h3>
+                            <p><strong>jakrzk72@gmail.com</strong><br><br>Response within 24 hours</p>
+                        </div>
+                        <div class="contact-card">
+                            <h3>🕒 Business Hours</h3>
+                            <p><strong>Monday - Saturday</strong><br>10:00 AM - 8:00 PM<br><br><strong>Sunday: Closed</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Page -->
+            <div class="page" id="cart">
+                <h2>Shopping Cart</h2>
+                <p class="section-subtitle">Your selected items</p>
+                
+                <div id="cartContent">
+                    <div class="empty-cart">
+                        <h3>🛒 Your cart is empty</h3>
+                        <p>Add some laptops to get started!</p>
+                        <button class="cta-button" onclick="showPage('gaming')" style="margin-top: 20px;">Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-links">
+                    <span>ZAKTECHS</span>
+                    <span>|</span>
+                    <span>Mangga Dua, Jakarta</span>
+                    <span>|</span>
+                    <span>+6281398453431</span>
+                    <span>|</span>
+                    <span>jakrzk72@gmail.com</span>
+                </div>
+                <p style="margin-top: 20px;">© 2026 ZAKTECHS. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const gamingProducts = [
+            { name: "ASUS TUF Gaming A15 (2024)", desc: "High-performance gaming laptop with latest tech", specs: ["AMD Ryzen™ 9 8945HS", "RTX 4070", "16GB RAM", "1TB SSD"], price: "Rp 25.899.000", icon: "🎮", image: "WhatsApp Image 2025-11-11 at 17.15.58_a4e23248.jpg" },
+            { name: "ASUS TUF Gaming A14 (2024)", desc: "Compact powerhouse for mobile gaming", specs: ["AMD Ryzen  7 8845HS ", "RTX 4050", "16GB RAM", "512GB SSD"], price: "Rp 23.999.000", icon: "⚡", image: "WhatsApp Image 2025-11-11 at 18.27.23_48d29dc0.jpg" },
+            { name: "ASUS TUF Gaming A15 (2023)", desc: "Previous generation flagship", specs: ["AMD Ryzen™ 7 7435HS", "RTX 4050", "16GB RAM", "512GB SSD"], price: "Rp 17.199.000", image: "WhatsApp Image 2025-11-11 at 17.15.59_d8037fa1.jpg" },
+            { name: "ASUS TUF Gaming F16 (2025)", desc: "Latest 16-inch gaming beast", specs: ["AMD Ryzen™ AI 9 HX 370", "RTX 4060", "32GB RAM", "1TB SSD"], price: "Rp Rp 28.999.000 ", image: "asus a16.jpg" },
+            { name: "ASUS TUF Gaming F15 (2022)", desc: "Reliable gaming performance", specs: ["Intel Core i5-12500H", "RTX 3050", "16GB RAM", "512GB SSD"], price: "Rp 11.199.000", icon: "💫", image: "WhatsApp Image 2025-11-11 at 19.05.42_cf10fc0e.jpg" },
+            { name: "ASUS TUF Gaming A16 (2024) FA608", desc: "16-inch powerhouse", specs: ["ntel® Core™ i7 Processor 14650HX", "RTX 5070", "16GB RAM", "1TB SSD"], price: "Rp 28.999.000 ", icon: "⚔️", image: "WhatsApp Image 2025-11-11 at 21.06.32_d76d5d27.jpg" },
+            { name: "ROG Flow Z13 (2025)", desc: "Revolutionary 2-in-1 gaming tablet", specs: ["AMD Ryzen™ AI MAX+ 395", "AMD Radeon™ 8060S", "64GB RAM", "1TB SSD"], price: "RpRp 40.999.000", icon: "🎪", image: "rog flow z13.jpg" },
+            { name: "ROG Flow X13 (2023)", desc: "Ultra-portable gaming laptop", specs: ["AMD Ryzen™ 9 7940HS ", "RTX 4050", "16GB RAM", "1TB SSD"], price: "Rp Rp 29.999.000", icon: "✨", image: "flow x13.jpg" },
+            { name: "ROG Strix G16 (2023)", desc: "Premium gaming experience", specs: ["Intel Core i5-13450HX", "RTX 4050", "16GB RAM", "512GB SSD"], price: "Rp 19.999.000", icon: "👑", image: "g16 2023.jpg" },
+            { name: "ROG Strix G16 (2025) G615", desc: "Next-gen gaming power", specs: ["Intel CoreUltra 9 Processor 275HX", "RTX 5070", "32GB RAM", "1TB SSD"], price: "Rp 36.899.000 ", icon: "🔥", image: "g16 2025.jpg" },
+            { name: "ROG Strix SCAR 18 (2024) G834", desc: "Ultimate gaming laptop", specs: ["Intel Core i914900HX 2.2 GHz ", "RTX 4090", "64GB RAM", "2TB SSD"], price: "Rp 72.999.000 ", icon: "💎", image: "scar 18.jpg" },
+            { name: "ROG Strix SCAR 16 (2024) G634", desc: "Pro esports ready", specs: ["Intel Core i9r 14900HX 2.2 GHz ", "RTX 4080", "32GB RAM", "2TB SSD"], price: "Rp 67.999.000 ", icon: "🏆", image: "scar 16.jpg" }
+        ];
+
+        const officeProducts = [
+            { name: "ASUS Vivobook S16 (S5606)", desc: "Premium 16-inch ultrabook for professionals", specs: ["Intel Core Ultra 7 Processor 255H ", "16GB RAM", "1TB SSD", "OLED Display"], price: "Rp 23.899.000 ", icon: "💼", image: "s16 1.jpg" },
+            { name: "ASUS Vivobook 16 (X1607QA)", desc: "Copilot+ PC with AI features", specs: ["Snapdragon® X X1 26 100 ", "16GB RAM", "1TB SSD", "AI Features"], price: "Rp 12.899.000 ", icon: "🤖", image: "vivobook 16 2.jpg" },
+            { name: "ASUS Vivobook 14 (X1407)", desc: "Compact and lightweight for on-the-go productivity", specs: ["Intel Core  Ultra 5 processor (Series 2) ", "32GB RAM", "1TB SSD", "14 Display"], price: "Rp 20.899.000 ", icon: "📱", image: "vivobook14 1.jpg" },
+            { name: "ASUS V16 (V3607)", desc: "Semi-gaming laptop for versatile use", specs: ["Intel Core i7 Processor 240H ", "16GB RAM", "1 TB SSD", "RTX™ 5060"], price: "Rp 23.199.000 ", icon: "🎨", image: "v16 semi gaming.jpg" },
+            { name: "ASUS Vivobook Pro 15 (N6506)", desc: "Professional-grade for content creators", specs: ["Intel Core Ultra 9 Processor (Series 2)", "16GB RAM", "1TB SSD", "RTX™ 4050","OLED Display"], price: "Rp 27.199.000 ", icon: "🎬", image: "pro 15 2.jpg" },
+            { name: "ASUS Vivobook S15 (S5507)", desc: "Copilot+ PC with premium features", specs: ["Snapdragon® X Elite X1E 78 100", "32GB RAM", "1TB SSD", "AI Features"], price: "Rp 27.199.000 ", icon: "✨", image: "s15.jpg" },
+            { name: "ASUS Vivobook Pro 16X OLED (K6604)", desc: "Large screen for creative professionals", specs: ["Intel Core i9-13980HX", "32GB RAM", "1TB SSD", "OLED Display"], price: "Rp 27.999.000 ", icon: "🖼️", image: "WhatsApp Image 2025-11-19 at 09.39.23_e334d0b5.jpg" },
+            { name: "ASUS Vivobook Pro 16X 3D OLED (K6604)", desc: "3D OLED technology for immersive work", specs: ["Intel Core i9 HX55 processor", "32GB RAM", "1TB SSD", "3D OLED"], price: "Rp 24.999.000", icon: "🌟", image: "WhatsApp Image 2025-11-19 at 09.42.14_5db099f3.jpg" }
+        ];
+
+        let cart = [];
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                if (item.textContent.includes('Cart') && pageId === 'cart') {
+                    item.classList.add('active');
+                } else if (item.getAttribute('onclick') === `showPage('${pageId}')`) {
+                    item.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderProducts(products, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-image-icon" style="display: none;">${product.icon}</div>
+                    </div>
+                    <h3 class="product-title">${product.name}</h3>
+                    <span class="product-category">${containerId.includes('gaming') || containerId === 'storeGaming' ? 'Gaming Series' : 'Office Series'}</span>
+                    <p class="product-description">${product.desc}</p>
+                    <div class="product-specs">
+                        ${product.specs.map(spec => `<span class="spec-tag">${spec}</span>`).join('')}
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">${product.price}</div>
+                        <button class="add-to-cart" onclick='addToCart(${JSON.stringify(product).replace(/'/g, "&apos;")})'>Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(product) {
+            cart.push(product);
+            updateCartCount();
+            showNotification(`✅ ${product.name} added to cart!`);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            const removedItem = cart[index];
+            cart.splice(index, 1);
+            updateCartCount();
+            showNotification(`🗑️ ${removedItem.name} removed from cart`);
+        }
+
+        function renderCart() {
+            const cartContent = document.getElementById('cartContent');
+            
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <h3>🛒 Your cart is empty</h3>
+                        <p>Add some laptops to get started!</p>
+                        <button class="cta-button" onclick="showPage('gaming')" style="margin-top: 20px;">Continue Shopping</button>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            const items = cart.map((item, index) => {
+                const price = parseInt(item.price.replace(/[^0-9]/g, ''));
+                total += price;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h3>${item.name}</h3>
+                            <p style="color: rgba(255, 255, 255, 0.7); margin: 5px 0;">${item.desc}</p>
+                            <div class="cart-item-price">${item.price}</div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+            }).join('');
+
+            cartContent.innerHTML = `
+                <div class="cart-items">
+                    ${items}
+                </div>
+                <div class="cart-total">
+                    <h2>Total: Rp ${total.toLocaleString('id-ID')}</h2>
+                    <button class="cta-button" onclick="checkout()" style="margin-top: 20px;">Proceed to Checkout</button>
+                </div>
+            `;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('❌ Your cart is empty!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => {
+                return sum + parseInt(item.price.replace(/[^0-9]/g, ''));
+            }, 0);
+
+            const itemsList = cart.map(item => `- ${item.name}`).join('\n');
+            const message = `Hello ZAKTECHS! I would like to order:\n\n${itemsList}\n\nTotal: Rp ${total.toLocaleString('id-ID')}\n\nPlease confirm my order. Thank you!`;
+            const whatsappUrl = `https://wa.me/6281398453431?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappUrl, '_blank');
+            showNotification('📱 Redirecting to WhatsApp...');
+        }
+
+        // Initialize products on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts(gamingProducts, 'gamingProducts');
+            renderProducts(officeProducts, 'officeProducts');
+            renderProducts(gamingProducts, 'storeGaming');
+            renderProducts(officeProducts, 'storeOffice');
+        });
+    </script>
+</body>
+</html>
